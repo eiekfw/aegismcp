@@ -1,6 +1,6 @@
 # AegisMCP — Autonomous Multi-Chain Risk, Stress-Test & Rebalance Agent
 
-[![Built with CoinStats API](https://img.shields.io/badge/Built%20with-CoinStats%20API-1652F0?style=for-the-badge)](https://openapi.coinstats.app/)
+[![Built with CoinStats API](https://img.shields.io/badge/Built%20with-CoinStats%20API-1652F0?style=for-the-badge)](https://coinstats.app/api-docs/)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-0F766E?style=for-the-badge)](https://aegismcp-gamma.vercel.app)
 [![Demo Video](https://img.shields.io/badge/Demo%20Video-YouTube-BE123C?style=for-the-badge)](https://youtu.be/BW_N__KAP_A)
 [![Track](https://img.shields.io/badge/Track-AI%20%26%20MCP%20Agents-0F766E?style=for-the-badge)](https://coinstats.app/api/hackathon/)

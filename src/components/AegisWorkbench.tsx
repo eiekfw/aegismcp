@@ -338,7 +338,7 @@ export function AegisWorkbench({
                   AegisMCP
                 </span>
                 <a
-                  href="https://openapi.coinstats.app/"
+                  href="https://coinstats.app/api-docs/"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 rounded-full border border-[#D8E1EE] bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-medium text-[#475B78] transition-colors hover:border-[#1652F0] hover:text-[#1652F0]"
