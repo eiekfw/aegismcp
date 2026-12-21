@@ -45,12 +45,80 @@ const CHAIN_COLORS: Record<string, string> = {
   ethereum: "#4F46E5",
   solana: "#14B8A6",
   arbitrum: "#2563EB",
+  "arbitrum-one": "#2563EB",
+  "arbitrum-wallet": "#2563EB",
   base: "#0284C7",
+  "base-wallet": "#0284C7",
   polygon: "#7C3AED",
+  "polygon-pos": "#7C3AED",
+  "polygon-wallet": "#7C3AED",
   optimism: "#DC2626",
+  "optimistic-ethereum": "#DC2626",
+  "optimism-wallet": "#DC2626",
   bsc: "#CA8A04",
+  binance_smart: "#CA8A04",
+  binancesmartchain: "#CA8A04",
   avalanche: "#E11D48",
+  "avalanche-wallet": "#E11D48",
 };
+
+const CONNECTION_ID_MAP: Record<string, string> = {
+  ethereum: "ethereum",
+  eth: "ethereum",
+  arbitrum: "arbitrum-wallet",
+  "arbitrum-one": "arbitrum-wallet",
+  "arbitrum-wallet": "arbitrum-wallet",
+  base: "base-wallet",
+  "base-wallet": "base-wallet",
+  polygon: "polygon-wallet",
+  "polygon-pos": "polygon-wallet",
+  "polygon-wallet": "polygon-wallet",
+  optimism: "optimism-wallet",
+  "optimistic-ethereum": "optimism-wallet",
+  "optimism-wallet": "optimism-wallet",
+  bsc: "binancesmartchain",
+  bnb: "binancesmartchain",
+  binance_smart: "binancesmartchain",
+  binancesmartchain: "binancesmartchain",
+  avalanche: "avalanche-wallet",
+  avax: "avalanche-wallet",
+  "avalanche-wallet": "avalanche-wallet",
+  solana: "solana",
+  sol: "solana",
+  bitcoin: "bitcoin",
+  btc: "bitcoin",
+};
+
+export function normalizeConnectionId(raw?: string): string | undefined {
+  if (!raw || raw === "all") return undefined;
+  const key = raw.trim().toLowerCase();
+  return CONNECTION_ID_MAP[key] || key;
+}
+
+function formatChainDisplay(raw: string): string {
+  const k = raw.trim().toLowerCase();
+  const pretty: Record<string, string> = {
+    "arbitrum-one": "Arbitrum",
+    "arbitrum-wallet": "Arbitrum",
+    arbitrum: "Arbitrum",
+    "base-wallet": "Base",
+    base: "Base",
+    "polygon-pos": "Polygon",
+    "polygon-wallet": "Polygon",
+    polygon: "Polygon",
+    "optimistic-ethereum": "Optimism",
+    "optimism-wallet": "Optimism",
+    optimism: "Optimism",
+    binance_smart: "BNB Chain",
+    binancesmartchain: "BNB Chain",
+    "avalanche-wallet": "Avalanche",
+    avalanche: "Avalanche",
+    ethereum: "Ethereum",
+    solana: "Solana",
+    bitcoin: "Bitcoin",
+  };
+  return pretty[k] || raw.charAt(0).toUpperCase() + raw.slice(1);
+}
 
 export function classifyAsset(symbolRaw: string): {
   category: AssetCategory;
@@ -500,7 +568,7 @@ export async function fetchWalletPortfolio(params: {
   }
 
   const client = new CoinStatsClient(params.apiKey);
-  const connectionId = params.connectionId && params.connectionId !== "all" ? params.connectionId : undefined;
+  const connectionId = normalizeConnectionId(params.connectionId);
 
   const [balRes, txRes] = await Promise.all([
     client.getWalletBalances(address, connectionId),
@@ -537,13 +605,13 @@ export async function fetchWalletPortfolio(params: {
           coinId: str(tok.coinId, symbol.toLowerCase()),
           symbol,
           name: str(tok.name, symbol),
-          chain: chainName.charAt(0).toUpperCase() + chainName.slice(1),
+          chain: formatChainDisplay(chainName),
           chainId: chainKey,
           amount,
           priceUsd: price,
           valueUsd: Number(valueUsd.toFixed(2)),
           weightPct: 0,
-          change24hPct: num(tok.priceChange1d, 0),
+          change24hPct: num(tok.pCh24h, num(tok.priceChange1d, 0)),
           change7dPct: num(tok.priceChange1w, 0),
           category: cls.category,
           beta: cls.beta,
@@ -558,23 +626,24 @@ export async function fetchWalletPortfolio(params: {
       if (valueUsd < 1) continue;
       const symbol = str(item.symbol, "TOKEN").toUpperCase();
       const chainName = str(item.chain, connectionId || "Ethereum");
+      const chainKey = chainName.toLowerCase();
       const cls = classifyAsset(symbol);
       parsedAssets.push({
         coinId: str(item.coinId, symbol.toLowerCase()),
         symbol,
         name: str(item.name, symbol),
-        chain: chainName.charAt(0).toUpperCase() + chainName.slice(1),
-        chainId: chainName.toLowerCase(),
+        chain: formatChainDisplay(chainName),
+        chainId: chainKey,
         amount,
         priceUsd: price,
         valueUsd: Number(valueUsd.toFixed(2)),
         weightPct: 0,
-        change24hPct: num(item.priceChange1d, 0),
+        change24hPct: num(item.pCh24h, num(item.priceChange1d, 0)),
         change7dPct: num(item.priceChange1w, 0),
         category: cls.category,
         beta: cls.beta,
         annualVolPct: cls.annualVolPct,
-        iconColor: cls.iconColor,
+        iconColor: CHAIN_COLORS[chainKey] || cls.iconColor,
       });
     }
   }

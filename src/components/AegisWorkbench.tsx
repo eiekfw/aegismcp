@@ -59,8 +59,12 @@ const RISK_PROFILES: {
 const CHAIN_OPTIONS = [
   { id: "all", label: "All 120+ Chains" },
   { id: "ethereum", label: "Ethereum" },
-  { id: "arbitrum", label: "Arbitrum" },
-  { id: "base", label: "Base" },
+  { id: "arbitrum-wallet", label: "Arbitrum" },
+  { id: "base-wallet", label: "Base" },
+  { id: "polygon-wallet", label: "Polygon" },
+  { id: "optimism-wallet", label: "Optimism" },
+  { id: "binancesmartchain", label: "BNB Smart Chain" },
+  { id: "avalanche-wallet", label: "Avalanche" },
   { id: "solana", label: "Solana" },
   { id: "bitcoin", label: "Bitcoin" },
 ];
