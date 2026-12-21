@@ -1,8 +1,12 @@
 # AegisMCP — Autonomous Multi-Chain Risk, Stress-Test & Rebalance Agent
 
 [![Built with CoinStats API](https://img.shields.io/badge/Built%20with-CoinStats%20API-1652F0?style=for-the-badge)](https://openapi.coinstats.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-0F766E?style=for-the-badge)](https://aegismcp-gamma.vercel.app)
 [![Track](https://img.shields.io/badge/Track-AI%20%26%20MCP%20Agents-0F766E?style=for-the-badge)](https://coinstats.app/api/hackathon/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-0C1A2E?style=for-the-badge)](https://www.typescriptlang.org/)
+
+> **Live Demo**: https://aegismcp-gamma.vercel.app  
+> **Hackathon Track**: Track 1 — **AI & MCP Agents (Advanced)** | **CoinStats API Hackathon 2027**
 
 **AegisMCP** is an autonomous multi-chain portfolio stress-testing, macro sentiment analysis, and rebalancing workbench—paired with a standalone **Model Context Protocol (MCP) Server**—built natively on top of the **CoinStats Open API v1**.
 
