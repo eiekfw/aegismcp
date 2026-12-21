@@ -1,0 +1,80 @@
+1
+00:00:00,450 --> 00:00:03,900
+Most crypto portfolio trackers only tell you what you own today.
+
+2
+00:00:04,060 --> 00:00:06,730
+They never warn you what breaks in a flash crash.
+
+3
+00:00:06,890 --> 00:00:14,160
+Meet AegisMCP — an autonomous multi-chain risk and rebalancing agent built with the CoinStats API.
+
+4
+00:00:14,710 --> 00:00:22,860
+AegisMCP unifies wallets across EVM chains, Solana, and Bitcoin using CoinStats balances and transactions.
+
+5
+00:00:23,020 --> 00:00:26,880
+It computes weighted beta, ninety-five percent Value-at-Risk,
+
+6
+00:00:27,040 --> 00:00:31,860
+and scans live CoinStats news for catalysts hitting your exact holdings.
+
+7
+00:00:32,410 --> 00:00:36,930
+Inside the Interactive Stress-Test Lab, you can trigger instant market shocks
+
+8
+00:00:37,090 --> 00:00:41,010
+like an Altcoin Liquidity Crunch or a thirty-percent Bitcoin crash,
+
+9
+00:00:41,170 --> 00:00:47,420
+or drag live shock sliders to see how high-beta alts amplify a fifty-five percent drawdown.
+
+10
+00:00:47,970 --> 00:00:50,540
+Next, we run the Autonomous Rebalance Agent.
+
+11
+00:00:50,700 --> 00:00:55,670
+Watch the dark MCP console execute five sequential tool calls —
+
+12
+00:00:55,830 --> 00:01:03,600
+combining balances, Fear and Greed, BTC dominance, news catalysts, and our quant optimizer into swap orders.
+
+13
+00:01:04,150 --> 00:01:07,800
+One click on Simulate Rebalance proves the before-and-after impact.
+
+14
+00:01:07,960 --> 00:01:13,150
+Risk health jumps fifty-five points to seventy-nine, cutting stressed drawdown in half
+
+15
+00:01:13,310 --> 00:01:18,220
+to save over forty-three thousand dollars while dropping meme tail risk straight to zero.
+
+16
+00:01:18,770 --> 00:01:27,360
+Every endpoint proxies cleanly to CoinStats Open API v1 with live latency telemetry and instant key verification.
+
+17
+00:01:27,520 --> 00:01:34,720
+AegisMCP also ships a standalone MCP server ready to drop straight into Claude Desktop or Cursor.
+
+18
+00:01:35,270 --> 00:01:38,930
+Whether you protect a personal multi-chain wallet or a DAO treasury,
+
+19
+00:01:39,090 --> 00:01:44,170
+AegisMCP turns CoinStats data into an always-on risk defense engine.
+
+20
+00:01:44,330 --> 00:01:49,120
+Built with the CoinStats API — explore AegisMCP today.
+

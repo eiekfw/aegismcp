@@ -1,0 +1,37 @@
+{
+  "name": "aegismcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisMCP — Autonomous Multi-Chain Risk, Stress-Test & Rebalance Agent built with CoinStats Open API v1 & MCP",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "eslint src mcp-server",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "mcp:dev": "tsx mcp-server/src/index.ts",
+    "mcp:check": "tsc -p mcp-server/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.3.3",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.2"
+  }
+}
